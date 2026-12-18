@@ -39,7 +39,14 @@ function showToast(msg, isError = false) {
   showToast._timer = setTimeout(() => toast.classList.add('hidden'), 4500);
 }
 
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', name, params);
+  }
+}
+
 function downloadBlob(blob, filename) {
+  trackEvent('file_downloaded', { filename });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.style.display = 'none';
@@ -215,6 +222,7 @@ function switchTool(toolId) {
   $$('.tool-card').forEach((el) => el.classList.toggle('active', el.dataset.tool === toolId));
   $$('.tool-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `panel-${toolId}`));
   $('#status-toast').classList.add('hidden');
+  trackEvent('tool_selected', { tool_id: toolId });
 }
 
 $$('.tool-card').forEach((card) => {
