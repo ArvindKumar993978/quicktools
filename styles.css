@@ -573,13 +573,89 @@ code {
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 14px;
+  }
+  .nav-inner {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-right {
+    width: 100%;
+  }
   .search-input {
-    width: 150px;
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+  }
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 16px;
+    width: 100%;
+  }
+  .filter-btn {
+    flex: 1 1 auto;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tool-card {
+    padding: 10px;
+    gap: 8px;
+  }
+  .tool-icon {
+    font-size: 1.2rem;
+  }
+  .tool-info h3 {
+    font-size: 0.84rem;
+  }
+  .tool-info p {
+    font-size: 0.72rem;
+  }
+  .workspace-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .dropzone {
+    padding: 26px 14px;
+  }
+  .file-item {
+    flex-wrap: wrap;
+  }
+  .file-name {
+    max-width: 180px;
+  }
+  .controls-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .control-group,
+  .control-group select,
+  .control-group input[type='number'],
+  .control-group input[type='text'] {
+    width: 100%;
+  }
+  .actions {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .actions .btn {
+    flex: 1 1 140px;
+    text-align: center;
   }
   .preview-compare {
     grid-template-columns: 1fr;
   }
-  .workspace-card {
-    padding: 18px;
+  .resize-grid {
+    grid-template-columns: 1fr;
   }
 }
